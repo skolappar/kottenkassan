@@ -105,21 +105,55 @@ function ritaSak(namn, cx, cy, s) {
     ctx.beginPath(); ctx.arc(-s * 0.18, -s * 0.22, s * 0.28, 0, 7); ctx.fillStyle = '#F2A0B5'; ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(s * 0.20, -s * 0.22, s * 0.28, 0, 7); ctx.fillStyle = '#FBF7EF'; ctx.fill(); ctx.stroke();
   } else if (namn === 'bok') {
-    ctx.beginPath(); ctx.roundRect(-s * 0.5, -s * 0.38, s, s * 0.76, s * 0.06);
+    /* a closed book: dark spine, cover, page edges and a title band */
+    ctx.beginPath(); ctx.roundRect(-s * 0.4, -s * 0.38, s * 0.86, s * 0.76, s * 0.04);
+    ctx.fillStyle = '#FBF7EF'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-s * 0.5, -s * 0.38, s * 0.86, s * 0.76, s * 0.06);
     ctx.fillStyle = '#8FB7D9'; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, -s * 0.38); ctx.lineTo(0, s * 0.38); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-s * 0.5, -s * 0.38, s * 0.16, s * 0.76, s * 0.06);
+    ctx.fillStyle = '#4F7FA8'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-s * 0.22, -s * 0.2, s * 0.46, s * 0.16, s * 0.03);
+    ctx.fillStyle = '#FBF7EF'; ctx.fill();
+    ctx.lineWidth = Math.max(2, s * 0.025);
+    [-0.2, 0, 0.2].forEach(function (k) { ctx.beginPath(); ctx.moveTo(s * 0.38, s * k); ctx.lineTo(s * 0.44, s * k); ctx.stroke(); });
   } else if (namn === 'apple') {
     ctx.beginPath(); ctx.arc(0, s * 0.08, s * 0.40, 0, 7); ctx.fillStyle = '#D9534F'; ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0, -s * 0.3); ctx.lineTo(s * 0.05, -s * 0.52); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(s * 0.18, -s * 0.5, s * 0.14, s * 0.07, -0.5, 0, 7); ctx.fillStyle = '#5C9E52'; ctx.fill();
   } else if (namn === 'boll') {
-    ctx.beginPath(); ctx.arc(0, 0, s * 0.42, 0, 7); ctx.fillStyle = '#FBF7EF'; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, 0, s * 0.42, -0.6, 0.9); ctx.strokeStyle = '#2E7D4F'; ctx.lineWidth = s * 0.12; ctx.stroke();
+    /* a football: white ball with a black patch in the middle and part-patches at the edge */
+    const r = s * 0.42;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fillStyle = '#FBF7EF'; ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.clip();
+    ctx.fillStyle = '#2C2A26';
+    const patch = function (px, py, pr) {
+      ctx.beginPath();
+      for (let k = 0; k < 5; k++) {
+        const a = -Math.PI / 2 + k * Math.PI * 2 / 5;
+        ctx.lineTo(px + Math.cos(a) * pr, py + Math.sin(a) * pr);
+      }
+      ctx.closePath(); ctx.fill();
+    };
+    patch(0, 0, r * 0.34);
+    for (let k = 0; k < 5; k++) {
+      const a = -Math.PI / 2 + k * Math.PI * 2 / 5;
+      patch(Math.cos(a) * r * 1.02, Math.sin(a) * r * 1.02, r * 0.3);
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke();
   } else if (namn === 'penna') {
     ctx.beginPath(); ctx.roundRect(-s * 0.44, -s * 0.12, s * 0.78, s * 0.24, s * 0.04);
     ctx.fillStyle = '#F0C24B'; ctx.fill(); ctx.stroke();
+    /* pink eraser and its metal band at the back end */
+    ctx.beginPath(); ctx.roundRect(-s * 0.54, -s * 0.12, s * 0.12, s * 0.24, s * 0.05);
+    ctx.fillStyle = '#F2A0B5'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(-s * 0.44, -s * 0.12, s * 0.07, s * 0.24);
+    ctx.fillStyle = '#B9B4AA'; ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(s * 0.34, -s * 0.12); ctx.lineTo(s * 0.54, 0); ctx.lineTo(s * 0.34, s * 0.12);
     ctx.closePath(); ctx.fillStyle = '#EBD9B4'; ctx.fill(); ctx.stroke();
+    /* graphite tip */
+    ctx.beginPath(); ctx.moveTo(s * 0.45, -s * 0.055); ctx.lineTo(s * 0.55, 0); ctx.lineTo(s * 0.45, s * 0.055);
+    ctx.closePath(); ctx.fillStyle = '#2C2A26'; ctx.fill();
   }
   ctx.restore();
 }
