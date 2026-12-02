@@ -7,7 +7,7 @@ Statisk app: `public/` serveras som den är.
 - Nivå 2: betala en vara med exakt summa.
 - Nivå 3: räkna växel och välj betalningsform (Swish, kort, kontanter).
 
-Allt ritas i kod. Röst: `public/ljud/*.mp3` (sv-SE-Sofie, edge-tts) med
+Allt ritas i kod. Röst: `public/ljud/*.mp3` (Shipholms röst omni, OmniVoice) med
 `ljud/lines.js` som karta. Ingen talsyntes i koden.
 
 ## Verktyg
