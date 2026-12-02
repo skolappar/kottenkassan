@@ -1,0 +1,22 @@
+window.__ROST = {
+ "Kottenkassan. Räkna pengarna och tryck på rätt kort. Rätt svar ger en stjärna, fel kostar inget – försök igen.": "09182ebd1a",
+ "Rätt!": "6f71f4495f",
+ "Nästan. Räkna pengarna en gång till.": "01cf5cc8a5",
+ "Titta på kortet som pulserar. Där är svaret.": "457521fed8",
+ "Nivån är klar!": "1559c6b8b7",
+ "Alla nivåer är klara! Du kan pengar!": "64f5e9dd16",
+ "Nivå 1. Räkna pengarna.": "d617ff6774",
+ "Hur mycket är det?": "5b8893e933",
+ "Nivå 2. Betala med rätt pengar.": "e1f4fee9d9",
+ "Det kostar 12 kronor. Vilka pengar betalar du med?": "f72e75b952",
+ "Det kostar 25 kronor. Vilka pengar betalar du med?": "4f57d4e258",
+ "Det kostar 18 kronor. Vilka pengar betalar du med?": "d7ff585ce5",
+ "Det kostar 40 kronor. Vilka pengar betalar du med?": "13e76ebe76",
+ "Det kostar 9 kronor. Vilka pengar betalar du med?": "34e296830d",
+ "Nivå 3. Växel och betalning.": "c8cf5a19ce",
+ "Det kostar 37 kronor. Du betalar med 50 kronor. Hur mycket får du tillbaka?": "0e49b87270",
+ "Det kostar 24 kronor. Du betalar med 50 kronor. Hur mycket får du tillbaka?": "e1e2511a9b",
+ "Det kostar 68 kronor. Du betalar med 100 kronor. Hur mycket får du tillbaka?": "056e84c558",
+ "Du har bara mobilen med dig. Hur betalar du i affären?": "e732f2cd53",
+ "Det kostar 15 kronor. Du betalar med 20 kronor. Hur mycket får du tillbaka?": "5e16b4beb6"
+};

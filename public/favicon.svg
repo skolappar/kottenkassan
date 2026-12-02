@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kottenkassan">
+  <rect width="512" height="512" rx="112" fill="#2E7D4F"/>
+  <rect x="72" y="154" width="368" height="205" rx="26" fill="#FBF7EF"/>
+  <rect x="97" y="179" width="318" height="155" rx="16" fill="none" stroke="#2E7D4F" stroke-width="11"/>
+  <circle cx="317" cy="307" r="133" fill="#E8B94A" stroke="#B98B22" stroke-width="15"/>
+  <circle cx="317" cy="307" r="88" fill="none" stroke="#B98B22" stroke-width="11"/>
+  <rect x="277" y="296" width="80" height="22" rx="11" fill="#B98B22"/>
+</svg>
