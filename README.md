@@ -1,14 +1,36 @@
 # Kottenkassan
 
-Pengar, betalning och växel i samhällskunskap åk 1–3 (Lgr22 SH.1-3.3.10).
-Statisk app: `public/` serveras som den är.
+Räkna mynt och sedlar, betala med rätt pengar och räkna växel. 15 uppgifter i tre nivåer, frågan läses upp.
 
-- Nivå 1: räkna mynt och sedlar (1, 2, 5, 10, 20, 50, 100 kronor).
-- Nivå 2: betala en vara med exakt summa.
-- Nivå 3: räkna växel och välj betalningsform (Swish, kort, kontanter).
+![Kottenkassan](public/kort.png)
 
-Allt ritas i kod. Röst: `public/ljud/*.mp3` (Shipholms röst omni, OmniVoice) med
-`ljud/lines.js` som karta. Ingen talsyntes i koden.
+**Spela:** https://kottenkassan.skolappar.org · **På Skolappar:** [skolappar.org/app/kottenkassan](https://www.skolappar.org/app/kottenkassan) · öppen källkod (MIT)
+
+## Om appen
+
+Kottenkassan tränar pengars användning och värde i samhällskunskap åk 1–3 (Lgr22 SH.1-3.3.10): att räkna ihop mynt och sedlar, att betala en vara med exakt summa, att räkna växel och att känna till att man kan betala med mobil (Swish), kort eller kontanter.
+
+Nivå 1 – räkna pengarna. Mynt och sedlar ritas i kod och barnet trycker på rätt summa bland tre kort. Nivå 2 – betala varan. En glass, en bok, ett äpple, en boll eller en penna med prisskylt, och tre betalningar att välja mellan; bara en stämmer exakt. Nivå 3 – växel och betalning: varan kostar 37 kronor, du betalar med 50 – hur mycket får du tillbaka? Sista frågan handlar om betalningsform.
+
+Rätt svar på första försöket ger en stjärna. Fel kostar inget – efter ett fel kommer en ledtråd, efter två pulserar rätt kort. Frågan står skriven och läses upp med förinspelad röst, så appen fungerar med ljudet avstängt. Allt ritas i kod: inga bildfiler, inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn.
+
+## Läroplanen
+
+Kottenkassan följer Lgr22 och tränar det här centrala innehållet:
+
+- **Samhällskunskap, åk 1–3 – Att leva i världen:** Pengars användning och värde. Olika exempel på betalningsformer och vad några vanliga varor och tjänster kan kosta. (SH.1-3.3.10)
+
+## Om Skolappar
+
+Kottenkassan är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Kottenkassan körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+cd public && python3 -m http.server 8080
+```
 
 ## Verktyg
 
@@ -22,3 +44,13 @@ Allt ritas i kod. Röst: `public/ljud/*.mp3` (Shipholms röst omni, OmniVoice) m
 - 0 px scroll i 1024×768, 768×1024, 390×844, 1440×900 (efter Spela).
 - Hela rundan (15 uppgifter) spelad med äkta touch: 15/15 stjärnor.
 - Felvägen: fel 1 ger ledtråd, fel 2 pulserar rätt kort, ingen stjärna förlorad.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
