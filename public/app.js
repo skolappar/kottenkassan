@@ -236,8 +236,15 @@ function visaKort() {
   const rad = $('#kortrad');
   const n = niva(), u = uppgift();
   rad.innerHTML = '';
-  D.kortFor(u, n).forEach(function (k) {
+  // blandade, så att rätt svar inte alltid ligger på samma plats
+  const kort = D.kortFor(u, n).slice();
+  for (let j = kort.length - 1; j > 0; j--) {
+    const r = Math.floor(Math.random() * (j + 1));
+    const t = kort[j]; kort[j] = kort[r]; kort[r] = t;
+  }
+  kort.forEach(function (k) {
     const b = document.createElement('button');
+    b.kort = k;
     b.type = 'button';
     b.className = 'kort';
     b.innerHTML = '<span class="korttext">' + kortText(k) + '</span>';
@@ -320,8 +327,8 @@ function svara(knapp, k) {
 function pulsaRatt() {
   const n = niva(), u = uppgift();
   const knappar = [].slice.call(document.querySelectorAll('#kortrad .kort'));
-  D.kortFor(u, n).forEach(function (k, i) {
-    if (arRatt(k, u, n) && knappar[i]) knappar[i].classList.add('puls');
+  knappar.forEach(function (b) {
+    if (arRatt(b.kort, u, n)) b.classList.add('puls');
   });
 }
 
